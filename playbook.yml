@@ -1,0 +1,10 @@
+---
+- name: Deploy To Tomcat
+  hosts: web
+  become: yes
+  
+  tasks:
+   -name: Copy WAR to Tomcat
+    copy: 
+      src: target/TomcatAnsible.war
+      dest: /opt/tomcat/webapps/TomcatAnsible.war
